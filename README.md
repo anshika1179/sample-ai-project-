@@ -17,9 +17,9 @@ The project is organized into three logical applications:
 - **Company & Contact Management:** Create, update, search, filter, sort, and paginate target companies and their associated contacts.
 - **Lead Management:** Track sales leads through pipeline stages (`new`, `contacted`, `qualified`, `proposal`, `negotiation`, `converted`, `lost`), assign leads to sales representatives, and record notes.
 - **Website Activity Tracking:** Public demonstration ERP website emits pseudonymous visitor/session events (`homepage_visit`, `product_page_visit`, `pricing_page_visit`, `brochure_download`, `contact_form_submission`, `repeated_visit`) with idempotency keys.
-- **Buying-Intent Scoring:** Server-side scoring engine that calculates a company's intent score (0–100) from activity points and classifies it as Low (0–39), Medium (40–69), or High (70–100).
+- **Buying-Intent Scoring:** Server-side scoring engine that calculates a company's intent score (0–100) from activity points (homepage visit +5, product page view +10, pricing page view +20, brochure download +15, contact form submission +30, repeat visit +10) and classifies it as Low (0–39), Medium (40–69), or High (70–100).
 - **Campaign Management:** Create marketing campaigns, define target criteria (industry, location, minimum intent score, company size), preview matching companies, and track campaign performance.
-- **Tasks & Real-Time Notifications:** Manage follow-up tasks and receive real-time Socket.IO notifications (persisted in MongoDB) for high-intent accounts, lead assignments, status changes, upcoming task due dates, and campaign targets.
+- **Tasks & Real-Time Notifications:** Manage follow-up tasks (statuses: Pending, In Progress, Completed, Overdue) and receive real-time Socket.IO notifications (persisted in MongoDB) for high-intent accounts, lead assignments, status changes, upcoming task due dates, and campaign targets.
 - **Analytics Dashboard:** Server-side MongoDB aggregation pipelines powering dashboard metrics and charts (leads by status, companies by industry, monthly lead generation, campaign performance, high-intent companies, and sales rep performance).
 
 ---
@@ -100,7 +100,7 @@ Start each service in its own terminal:
 
 1. Log in to the **MarketPulse Web App** using an Admin, Sales Manager, Sales Representative, or Marketing Manager account.
 2. Create target companies, contacts, and leads, or assign leads to sales representatives.
-3. Open the **Demonstration ERP Website**, browse pages, download the brochure, or submit the contact/demonstration form to simulate visitor activity.
+3. Open the **Demonstration ERP Website**, browse pages (Home, Product, Pricing, About, and Contact), download the brochure, or submit the contact/demonstration form to simulate visitor activity.
 4. View the updated activity timeline, buying-intent score, real-time notifications, campaigns, tasks, and analytics charts in the MarketPulse Web App.
 
 ---
